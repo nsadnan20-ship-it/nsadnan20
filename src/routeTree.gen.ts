@@ -20,6 +20,7 @@ import { Route as CategoriesRouteImport } from './routes/categories'
 import { Route as CheckoutRouteImport } from './routes/checkout'
 import { Route as CollectionsRouteImport } from './routes/collections'
 import { Route as CompareRouteImport } from './routes/compare'
+import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as ForgotPasswordRouteImport } from './routes/forgot-password'
 import { Route as InvoicesRouteImport } from './routes/invoices'
 import { Route as LoginRouteImport } from './routes/login'
@@ -32,7 +33,6 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ReorderRouteImport } from './routes/reorder'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
-import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as StatementRouteImport } from './routes/statement'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -124,6 +124,11 @@ const CompareRoute = CompareRouteImport.update({
   path: '/compare',
   getParentRoute: () => rootRouteImport,
 } as any)
+const FinanceRoute = FinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ForgotPasswordRoute = ForgotPasswordRouteImport.update({
   id: '/forgot-password',
   path: '/forgot-password',
@@ -182,11 +187,6 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
-  getParentRoute: () => rootRouteImport,
-} as any)
-const FinanceRoute = FinanceRouteImport.update({
-  id: '/finance',
-  path: '/finance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatementRoute = StatementRouteImport.update({
@@ -378,6 +378,7 @@ export interface FileRoutesByFullPath {
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/compare': typeof CompareRoute
+  '/finance': typeof FinanceRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/invoices': typeof InvoicesRoute
   '/login': typeof LoginRoute
@@ -391,7 +392,6 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
-  '/finance': typeof FinanceRoute
   '/store': typeof StoreRoute
   '/wishlist': typeof WishlistRoute
   '/admin/ai': typeof AdminAiRoute
@@ -439,6 +439,7 @@ export interface FileRoutesByTo {
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/compare': typeof CompareRoute
+  '/finance': typeof FinanceRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/invoices': typeof InvoicesRoute
   '/login': typeof LoginRoute
@@ -451,7 +452,6 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
-  '/finance': typeof FinanceRoute
   '/store': typeof StoreRoute
   '/wishlist': typeof WishlistRoute
   '/admin/ai': typeof AdminAiRoute
@@ -500,6 +500,7 @@ export interface FileRoutesById {
   '/checkout': typeof CheckoutRoute
   '/collections': typeof CollectionsRoute
   '/compare': typeof CompareRoute
+  '/finance': typeof FinanceRoute
   '/forgot-password': typeof ForgotPasswordRoute
   '/invoices': typeof InvoicesRoute
   '/login': typeof LoginRoute
@@ -513,7 +514,6 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
-  '/finance': typeof FinanceRoute
   '/store': typeof StoreRoute
   '/wishlist': typeof WishlistRoute
   '/admin_/ai': typeof AdminAiRoute
@@ -563,6 +563,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/collections'
     | '/compare'
+    | '/finance'
     | '/forgot-password'
     | '/invoices'
     | '/login'
@@ -576,7 +577,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/statement'
-    | '/finance'
     | '/store'
     | '/wishlist'
     | '/admin/ai'
@@ -624,6 +624,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/collections'
     | '/compare'
+    | '/finance'
     | '/forgot-password'
     | '/invoices'
     | '/login'
@@ -636,7 +637,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/statement'
-    | '/finance'
     | '/store'
     | '/wishlist'
     | '/admin/ai'
@@ -684,6 +684,7 @@ export interface FileRouteTypes {
     | '/checkout'
     | '/collections'
     | '/compare'
+    | '/finance'
     | '/forgot-password'
     | '/invoices'
     | '/login'
@@ -697,7 +698,6 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/statement'
-    | '/finance'
     | '/store'
     | '/wishlist'
     | '/admin_/ai'
@@ -746,6 +746,7 @@ export interface RootRouteChildren {
   CheckoutRoute: typeof CheckoutRoute
   CollectionsRoute: typeof CollectionsRoute
   CompareRoute: typeof CompareRoute
+  FinanceRoute: typeof FinanceRoute
   ForgotPasswordRoute: typeof ForgotPasswordRoute
   InvoicesRoute: typeof InvoicesRoute
   LoginRoute: typeof LoginRoute
@@ -870,6 +871,13 @@ declare module '@tanstack/react-router' {
       path: '/compare'
       fullPath: '/compare'
       preLoaderRoute: typeof CompareRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/finance': {
+      id: '/finance'
+      path: '/finance'
+      fullPath: '/finance'
+      preLoaderRoute: typeof FinanceRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/forgot-password': {
@@ -1229,6 +1237,7 @@ const rootRouteChildren: RootRouteChildren = {
   CheckoutRoute: CheckoutRoute,
   CollectionsRoute: CollectionsRoute,
   CompareRoute: CompareRoute,
+  FinanceRoute: FinanceRoute,
   ForgotPasswordRoute: ForgotPasswordRoute,
   InvoicesRoute: InvoicesRoute,
   LoginRoute: LoginRoute,
