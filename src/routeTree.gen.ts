@@ -35,6 +35,7 @@ import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
 import { Route as StatementRouteImport } from './routes/statement'
 import { Route as StoreRouteImport } from './routes/store'
+import { Route as SupportRouteImport } from './routes/support'
 import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as AdminAiRouteImport } from './routes/admin_.ai'
 import { Route as AdminAuditRouteImport } from './routes/admin_.audit'
@@ -197,6 +198,11 @@ const StatementRoute = StatementRouteImport.update({
 const StoreRoute = StoreRouteImport.update({
   id: '/store',
   path: '/store',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SupportRoute = SupportRouteImport.update({
+  id: '/support',
+  path: '/support',
   getParentRoute: () => rootRouteImport,
 } as any)
 const WishlistRoute = WishlistRouteImport.update({
@@ -393,6 +399,7 @@ export interface FileRoutesByFullPath {
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
   '/store': typeof StoreRoute
+  '/support': typeof SupportRoute
   '/wishlist': typeof WishlistRoute
   '/admin/ai': typeof AdminAiRoute
   '/admin/audit': typeof AdminAuditRoute
@@ -453,6 +460,7 @@ export interface FileRoutesByTo {
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
   '/store': typeof StoreRoute
+  '/support': typeof SupportRoute
   '/wishlist': typeof WishlistRoute
   '/admin/ai': typeof AdminAiRoute
   '/admin/audit': typeof AdminAuditRoute
@@ -515,6 +523,7 @@ export interface FileRoutesById {
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
   '/store': typeof StoreRoute
+  '/support': typeof SupportRoute
   '/wishlist': typeof WishlistRoute
   '/admin_/ai': typeof AdminAiRoute
   '/admin_/audit': typeof AdminAuditRoute
@@ -578,6 +587,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/statement'
     | '/store'
+    | '/support'
     | '/wishlist'
     | '/admin/ai'
     | '/admin/audit'
@@ -638,6 +648,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/statement'
     | '/store'
+    | '/support'
     | '/wishlist'
     | '/admin/ai'
     | '/admin/audit'
@@ -699,6 +710,7 @@ export interface FileRouteTypes {
     | '/search'
     | '/statement'
     | '/store'
+    | '/support'
     | '/wishlist'
     | '/admin_/ai'
     | '/admin_/audit'
@@ -761,6 +773,7 @@ export interface RootRouteChildren {
   SearchRoute: typeof SearchRoute
   StatementRoute: typeof StatementRoute
   StoreRoute: typeof StoreRoute
+  SupportRoute: typeof SupportRoute
   WishlistRoute: typeof WishlistRoute
   AdminAiRoute: typeof AdminAiRoute
   AdminAuditRoute: typeof AdminAuditRoute
@@ -976,6 +989,13 @@ declare module '@tanstack/react-router' {
       path: '/store'
       fullPath: '/store'
       preLoaderRoute: typeof StoreRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/support': {
+      id: '/support'
+      path: '/support'
+      fullPath: '/support'
+      preLoaderRoute: typeof SupportRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/wishlist': {
@@ -1252,6 +1272,7 @@ const rootRouteChildren: RootRouteChildren = {
   SearchRoute: SearchRoute,
   StatementRoute: StatementRoute,
   StoreRoute: StoreRoute,
+  SupportRoute: SupportRoute,
   WishlistRoute: WishlistRoute,
   AdminAiRoute: AdminAiRoute,
   AdminAuditRoute: AdminAuditRoute,

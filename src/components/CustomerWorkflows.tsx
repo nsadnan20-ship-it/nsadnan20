@@ -253,6 +253,7 @@ const links = [
   ["/company/contacts", "جهات الاتصال بالشركة"],
   ["/company/members", "أعضاء الشركة"],
   ["/finance", "المركز المالي"],
+  ["/support", "خدمة العملاء"],
   ["/invoices", "الفواتير"],
   ["/statement", "كشف الحساب"],
   ["/quotes", "عروض الأسعار"],
