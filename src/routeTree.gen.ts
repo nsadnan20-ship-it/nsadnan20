@@ -32,6 +32,7 @@ import { Route as RegisterRouteImport } from './routes/register'
 import { Route as ReorderRouteImport } from './routes/reorder'
 import { Route as ResetPasswordRouteImport } from './routes/reset-password'
 import { Route as SearchRouteImport } from './routes/search'
+import { Route as FinanceRouteImport } from './routes/finance'
 import { Route as StatementRouteImport } from './routes/statement'
 import { Route as StoreRouteImport } from './routes/store'
 import { Route as WishlistRouteImport } from './routes/wishlist'
@@ -181,6 +182,11 @@ const ResetPasswordRoute = ResetPasswordRouteImport.update({
 const SearchRoute = SearchRouteImport.update({
   id: '/search',
   path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FinanceRoute = FinanceRouteImport.update({
+  id: '/finance',
+  path: '/finance',
   getParentRoute: () => rootRouteImport,
 } as any)
 const StatementRoute = StatementRouteImport.update({
@@ -385,6 +391,7 @@ export interface FileRoutesByFullPath {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
+  '/finance': typeof FinanceRoute
   '/store': typeof StoreRoute
   '/wishlist': typeof WishlistRoute
   '/admin/ai': typeof AdminAiRoute
@@ -444,6 +451,7 @@ export interface FileRoutesByTo {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
+  '/finance': typeof FinanceRoute
   '/store': typeof StoreRoute
   '/wishlist': typeof WishlistRoute
   '/admin/ai': typeof AdminAiRoute
@@ -505,6 +513,7 @@ export interface FileRoutesById {
   '/reset-password': typeof ResetPasswordRoute
   '/search': typeof SearchRoute
   '/statement': typeof StatementRoute
+  '/finance': typeof FinanceRoute
   '/store': typeof StoreRoute
   '/wishlist': typeof WishlistRoute
   '/admin_/ai': typeof AdminAiRoute
@@ -567,6 +576,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/statement'
+    | '/finance'
     | '/store'
     | '/wishlist'
     | '/admin/ai'
@@ -626,6 +636,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/statement'
+    | '/finance'
     | '/store'
     | '/wishlist'
     | '/admin/ai'
@@ -686,6 +697,7 @@ export interface FileRouteTypes {
     | '/reset-password'
     | '/search'
     | '/statement'
+    | '/finance'
     | '/store'
     | '/wishlist'
     | '/admin_/ai'
