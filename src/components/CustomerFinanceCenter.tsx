@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link } from "@tanstack/react-router";
-import { FileText, Printer, RefreshCw, Building2, Landmark, ShieldCheck, Clock, Wallet } from "lucide-react";
+import { FileText, Printer, RefreshCw, Building2, Landmark, ShieldCheck, Clock, Wallet, AlertTriangle } from "lucide-react";
 import { Login } from "@/components/Login";
 import { useAuth } from "@/lib/auth";
+import { supabase } from "@/lib/supabase";
+import {
+  summarizeAccount,
+  type InvoiceAmount,
+  type PaymentAmount,
+} from "@/lib/commerce-utils";
 import {
   fetchCustomerFinanceScope,
   ACCOUNT_SOURCE_LABELS,
@@ -14,6 +20,20 @@ import { formatDateShort } from "@/lib/format";
 
 const card = { background: "#fff", border: "1px solid #e0ecee", borderRadius: 16, padding: 18 } as const;
 const quiet = { color: "#71868a", fontSize: 13 } as const;
+
+const secondaryLink = {
+  display: "inline-flex", alignItems: "center", gap: 8,
+  border: "1px solid #d5e4e5", borderRadius: 10, background: "#fff",
+  color: "#087f8d", padding: "9px 13px", fontWeight: 750, textDecoration: "none",
+} as const;
+
+function formatMoney(value: number, currency: string): string {
+  try {
+    return `${new Intl.NumberFormat("ar-EG", { maximumFractionDigits: 2 }).format(value)} ${currency}`;
+  } catch {
+    return `${value.toLocaleString("ar-EG")} ${currency}`;
+  }
+}
 
 function Shell({ title, subtitle, children }: { title: string; subtitle: string; children: React.ReactNode }) {
   return (
@@ -55,6 +75,110 @@ function SourceBadge({ profile }: { profile: CustomerFinanceProfile }) {
   );
 }
 
+type StatementSummaryState = {
+  loading: boolean;
+  valid: boolean;
+  currencies: Array<{ currency: string; invoiced: number; paid: number; outstanding: number }>;
+  error: string;
+};
+
+function useAppStatementSummary(enabled: boolean): StatementSummaryState {
+  const [state, setState] = useState<StatementSummaryState>({
+    loading: enabled, valid: true, currencies: [], error: "",
+  });
+  const load = useCallback(async () => {
+    setState((prev) => ({ ...prev, loading: true, error: "" }));
+    const r = await supabase.rpc("get_customer_account_statement");
+    if (r.error) {
+      setState((prev) => ({ ...prev, loading: false, error: "تعذر تحميل ملخص فواتير التطبيق؛ الكشوفات التفصيلية متاحة في صفحة كشف الحساب." }));
+      return;
+    }
+    const payload = (r.data ?? {}) as { invoices?: unknown; payments?: unknown };
+    const totals = summarizeAccount(
+      (Array.isArray(payload.invoices) ? payload.invoices : []) as InvoiceAmount[],
+      (Array.isArray(payload.payments) ? payload.payments : []) as PaymentAmount[],
+    );
+    setState({
+      loading: false,
+      valid: totals.valid,
+      currencies: totals.valid ? totals.currencies : [],
+      error: "",
+    });
+  }, []);
+  useEffect(() => {
+    if (enabled) void load();
+  }, [enabled, load]);
+  return state;
+}
+
+function AppSummaryCards({ profile }: { profile: CustomerFinanceProfile }) {
+  const summary = useAppStatementSummary(true);
+
+  if (summary.loading) {
+    return (
+      <section style={card}>
+        <p role="status" style={quiet}>جارٍ تحميل ملخص فواتير التطبيق...</p>
+      </section>
+    );
+  }
+  if (summary.error) {
+    return (
+      <section style={card} role="alert">
+        <p style={{ ...quiet, color: "#9b4e22" }}>{summary.error}</p>
+      </section>
+    );
+  }
+  if (!summary.valid) {
+    return (
+      <section style={card} role="alert">
+        <p style={{ ...quiet, color: "#9b4e22", display: "inline-flex", alignItems: "center", gap: 8 }}>
+          <AlertTriangle size={15} /> تعذر احتساب الأرصدة بدقة؛ توجد قيمة مالية غير صالحة. لن تُعرض أرقام خاطئة كرسمية.
+        </p>
+      </section>
+    );
+  }
+  if (!summary.currencies.length) {
+    return (
+      <section style={card}>
+        <h2 style={{ margin: "0 0 8px", fontSize: 19 }}>ملخص سجلات التطبيق</h2>
+        <p style={quiet}>لا توجد فواتير أو مدفوعات مسجلة لحسابك في التطبيق بعد. تُصدر الفاتورة عند تأكيد طلبك من فريق الأغبري.</p>
+      </section>
+    );
+  }
+  return (
+    <section style={card}>
+      <h2 style={{ margin: "0 0 4px", fontSize: 19, display: "inline-flex", alignItems: "center", gap: 8 }}>
+        <Wallet size={19} /> ملخص سجلات التطبيق
+      </h2>
+      <p style={{ ...quiet, lineHeight: 1.8, marginBottom: 12 }}>
+        الكشف يخص عمليات المتجر المسجلة في التطبيق فقط باسم حسابك: {profile.business_name} ({profile.customer_code}).
+        لا يُحتسب أي رصيد افتتاحي أو مديونية خارجية، وطلبات الدفع غير المعتمدة لا تُعد دفعات مؤكدة.
+      </p>
+      <div style={{ display: "grid", gap: 12 }}>
+        {summary.currencies.map((entry) => (
+          <div key={entry.currency} style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", gap: 12 }}>
+            {(
+              [
+              ["إجمالي الفواتير", entry.invoiced, "#087f8d"],
+              ["المدفوعات المؤكدة", entry.paid, "#17684d"],
+              ["المتبقي المستحق", entry.outstanding, "#9b4e22"],
+              ] as const
+            ).map(([label, value, color]) => (
+              <article key={label} style={{ ...card, boxShadow: "none" }}>
+                <span style={quiet}>{label}</span>
+                <strong style={{ display: "block", fontSize: 22, marginTop: 8, color }} dir="ltr">
+                  {formatMoney(value, entry.currency)}
+                </strong>
+              </article>
+            ))}
+          </div>
+        ))}
+      </div>
+      <p style={{ ...quiet, marginTop: 10 }}>الأرقام ملخصة للمراجعة السريعة؛ كشف الحساب التفصيلي القابل للطباعة في صفحة كشف الحساب.</p>
+    </section>
+  );
+}
+
 function LinkedPath({ profile }: { profile: CustomerFinanceProfile }) {
   const isAppOnly = profile.account_source === "APP_ONLY";
   return (
@@ -71,14 +195,14 @@ function LinkedPath({ profile }: { profile: CustomerFinanceProfile }) {
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", gap: 12 }}>
           <article style={{ ...card, boxShadow: "none" }}>
             <span style={quiet}>رصيد حسابك في التطبيق</span>
-            <strong style={{ display: "block", fontSize: 24, marginTop: 8, color: profile.app_balance !== null && profile.app_balance > 0 ? "#9b4e22" : "#17684d" }}>
-              {profile.app_balance === null ? "غير متاح" : `${profile.app_balance.toLocaleString("ar-EG")} ${profile.currency}`}
+            <strong style={{ display: "block", fontSize: 24, marginTop: 8, color: profile.app_balance !== null && profile.app_balance > 0 ? "#9b4e22" : "#17684d" }} dir="ltr">
+              {profile.app_balance === null ? "غير متاح" : formatMoney(profile.app_balance, profile.currency)}
             </strong>
           </article>
           <article style={{ ...card, boxShadow: "none" }}>
             <span style={quiet}>حد الائتمان</span>
-            <strong style={{ display: "block", fontSize: 24, marginTop: 8, color: "#087f8d" }}>
-              {profile.credit_limit === null ? "غير محدد" : `${profile.credit_limit.toLocaleString("ar-EG")} ${profile.currency}`}
+            <strong style={{ display: "block", fontSize: 24, marginTop: 8, color: "#087f8d" }} dir="ltr">
+              {profile.credit_limit === null ? "غير محدد" : formatMoney(profile.credit_limit, profile.currency)}
             </strong>
           </article>
         </div>
@@ -170,30 +294,30 @@ function FinanceCenter() {
       <div style={{ display: "grid", gap: 16 }}>
         <LinkedPath profile={profile} />
 
+        {isAppOnly && <AppSummaryCards profile={profile} />}
+
         <section style={card}>
           <h2 style={{ margin: "0 0 10px", fontSize: 19, display: "inline-flex", alignItems: "center", gap: 8 }}>
             <Building2 size={19} /> مستندات ومسارات الحساب
           </h2>
           <p style={{ ...quiet, lineHeight: 1.8 }}>
             {isAppOnly
-              ? "فواتيرك وكشف حسابك الرسمي مبنيان من سجلات التطبيق المسجلة باسم حسابك."
-              : `فواتير وكشوفات ${ACCOUNT_SOURCE_LABELS[profile.account_source]} تُصدر من النظام المحاسبي المرتبط بحسابك، بمعرّف الحساب والفرع والعملة المعروضة أعلاه.`}
+              ? "فواتيرك وكشف حسابك الرسمي مبنيان من سجلات التطبيق المسجلة باسم حسابك، ولا يُنشأ أي قيد في نظام محاسبي خارجي غير مربوط."
+              : `فواتير وكشوفات ${ACCOUNT_SOURCE_LABELS[profile.account_source]} تُصدر من النظام المحاسبي المرتبط بحسابك، بمعرّف الحساب والفرع والعملة المعروضة أعلاه. طلبات التسوية والاعتراضات تُنفذ باعتماد الموظف المختص.`}
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 12 }}>
             <Link to="/invoices" style={{ ...secondaryLink }}><FileText size={15} /> فواتيري</Link>
             <Link to="/statement" style={{ ...secondaryLink }}><Printer size={15} /> كشف الحساب</Link>
+            <Link to="/orders" style={{ ...secondaryLink }}>طلباتي</Link>
+            <Link to="/quotes" style={{ ...secondaryLink }}>عروض الأسعار</Link>
+            <Link to="/addresses" style={{ ...secondaryLink }}>عناوين التوصيل</Link>
+            <Link to="/assistant" style={{ ...secondaryLink }}>المساعد الذكي</Link>
           </div>
         </section>
       </div>
     </Shell>
   );
 }
-
-const secondaryLink = {
-  display: "inline-flex", alignItems: "center", gap: 8,
-  border: "1px solid #d5e4e5", borderRadius: 10, background: "#fff",
-  color: "#087f8d", padding: "9px 13px", fontWeight: 750, textDecoration: "none",
-} as const;
 
 export function CustomerFinanceCenterPage() {
   return <FinanceCenter />;
