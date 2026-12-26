@@ -80,6 +80,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { name: "author", content: "Aghbari Commerce" },
+      { name: "theme-color", content: "#0e8fa3" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -92,7 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "manifest", href: "/manifest.webmanifest" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" },
+      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" },
     ],
   }),
   shellComponent: RootShell,
@@ -122,7 +123,7 @@ function AuthHealthNotice() {
     <div role="alert" dir="rtl" style={{
       position: "relative", zIndex: 1000, padding: "12px 16px",
       background: "#fff3cd", color: "#664d03", borderBottom: "1px solid #ffecb5",
-      fontFamily: "Cairo, system-ui, sans-serif", fontSize: 14, lineHeight: 1.8,
+      fontFamily: "Tajawal, Cairo, system-ui, sans-serif", fontSize: 14, lineHeight: 1.8,
     }}>
       <strong>تعذر الاتصال بالخدمات الخلفية.</strong>
       <span style={{ marginInlineStart: 8 }}>{configurationError}</span>
