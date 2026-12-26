@@ -4,7 +4,7 @@ import { Login } from "@/components/Login";
 export const Route = createFileRoute("/register")({
   head: () => ({
     meta: [
-      { title: "إنشاء حساب تجاري | الأغبري" },
+      { title: "إنشاء حساب تجاري | بوابة العامري" },
       { name: "description", content: "أنشئ حسابك التجاري في متجر الأغبري." },
       { name: "robots", content: "noindex" },
     ],

@@ -1,7 +1,7 @@
 import { useSettings } from '../../lib/useSettings'
 export default function StoreFooter() {
   const { settings } = useSettings()
-  const n = settings['store_name'] || 'متجر الأغبري'
+  const n = settings['store_name'] || 'بوابة العامري الذكية'
   return (
     <footer style={{ background: 'var(--color-primary-dark)', color: 'rgba(255,255,255,0.8)', padding: '32px 0 20px', marginTop: '40px' }}>
       <div className="main-content" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))', gap: '24px' }}>

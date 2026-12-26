@@ -2,7 +2,7 @@ import { ClientOnly, createFileRoute, useNavigate } from "@tanstack/react-router
 import { Storefront } from "@/components/Storefront";
 
 export const Route = createFileRoute("/cart")({
-  head: () => ({ meta: [{ title: "سلة المشتريات | الأغبري" }] }),
+  head: () => ({ meta: [{ title: "سلة المشتريات | بوابة العامري" }] }),
   component: CartPage,
 });
 

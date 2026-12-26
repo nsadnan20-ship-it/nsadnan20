@@ -36,7 +36,7 @@ export default function RegisterPage() {
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <div style={{ width: '56px', height: '56px', borderRadius: '17px', background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: '#fff', fontSize: '24px', marginBottom: '12px' }}>أ</div>
           <h1 style={{ fontSize: '20px' }}>إنشاء حساب جديد</h1>
-          <p className="text-muted" style={{ fontSize: '14px' }}>بوابة الأغبري الذكية</p>
+          <p className="text-muted" style={{ fontSize: '14px' }}>بوابة العامري الذكية</p>
         </div>
         {error && <div className="badge badge-error mb-4" style={{ display: 'flex', gap: '6px', padding: '10px', alignItems: 'flex-start' }}><AlertCircle size={16} style={{ flexShrink: 0, marginTop: '2px' }} /><span>{error}</span></div>}
         <form onSubmit={handleRegister}>

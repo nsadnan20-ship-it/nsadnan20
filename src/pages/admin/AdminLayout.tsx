@@ -17,15 +17,15 @@ export default function AdminLayout() {
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
-      <aside style={{ width: '240px', flexShrink: 0, background: 'var(--color-primary-dark)', color: '#fff', display: 'flex', flexDirection: 'column', position: 'sticky', top: 0, height: '100vh' }}>
+      <aside style={{ width: '240px', flexShrink: 0, background: 'linear-gradient(180deg, oklch(0.36 0.062 214), oklch(0.28 0.05 214))', color: '#fff', display: 'flex', flexDirection: 'column', position: 'sticky', top: 0, height: '100vh' }}>
         <div style={{ padding: '20px', display: 'flex', alignItems: 'center', gap: '10px', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
-          <div style={{ width: '36px', height: '36px', borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--color-primary-dark)', fontSize: '16px' }}>أ</div>
-          <div><div style={{ fontWeight: 700, fontSize: '15px' }}>متجر الأغبري</div><div style={{ fontSize: '11px', opacity: 0.6 }}>لوحة الإدارة</div></div>
+          <div style={{ width: '36px', height: '36px', borderRadius: '12px', background: 'linear-gradient(140deg, #16b3c9, #0e8fa3)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: '#fff', fontSize: '16px' }}>أ</div>
+          <div><div style={{ fontWeight: 700, fontSize: '15px' }}>بوابة العامري الذكية</div><div style={{ fontSize: '11px', opacity: 0.6 }}>لوحة التحكم</div></div>
         </div>
         <nav style={{ flex: 1, padding: '12px', display: 'flex', flexDirection: 'column', gap: '4px' }}>
           {navItems.map((item) => (
             <NavLink key={item.to} to={item.to} end={item.end}
-              style={({ isActive }) => ({ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: 'var(--radius-md)', fontSize: '14px', fontWeight: 600, color: isActive ? 'var(--color-primary-dark)' : 'rgba(255,255,255,0.7)', background: isActive ? 'var(--color-accent)' : 'transparent', transition: 'all var(--transition)' })}>
+              style={({ isActive }) => ({ display: 'flex', alignItems: 'center', gap: '10px', padding: '10px 14px', borderRadius: 'var(--radius-md)', fontSize: '14px', fontWeight: 600, color: isActive ? '#fff' : 'rgba(255,255,255,0.7)', background: isActive ? 'rgba(255,255,255,0.14)' : 'transparent', transition: 'all var(--transition)', borderInlineStart: isActive ? '3px solid #46ecd5' : '3px solid transparent' })}>
               <item.icon size={18} /> {item.label}
             </NavLink>
           ))}

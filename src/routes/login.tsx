@@ -4,9 +4,9 @@ import { Login } from "@/components/Login";
 export const Route = createFileRoute("/login")({
   head: () => ({
     meta: [
-      { title: "تسجيل الدخول | الأغبري" },
+      { title: "تسجيل الدخول | بوابة العامري" },
       { name: "description", content: "سجّل الدخول أو أنشئ حساباً تجارياً في منصة الأغبري." },
-      { property: "og:title", content: "تسجيل الدخول | الأغبري" },
+      { property: "og:title", content: "تسجيل الدخول | بوابة العامري" },
       { property: "og:description", content: "الدخول إلى حسابك التجاري في الأغبري." },
     ],
   }),

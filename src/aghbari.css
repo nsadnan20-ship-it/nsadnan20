@@ -67,7 +67,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .sf-cart-btn { position: relative; width: 44px; height: 44px; border: 0; border-radius: 12px; background: #e5f7f7; color: #0e8fa3; display: grid; place-items: center; }
 .sf-cart-btn b { position: absolute; top: -5px; left: -5px; min-width: 19px; height: 19px; display: grid; place-items: center; border-radius: 50%; background: #e94358; color: #fff; font-size: 10px; }
 .sf-mobile-toggle { display: none; border: 0; background: #e5f7f7; color: #0e8fa3; width: 44px; height: 44px; border-radius: 12px; place-items: center; }
-.sf-ticker { background: #163f49; color: #fff; overflow: hidden; padding: 9px 0; }
+.sf-ticker { background: linear-gradient(90deg, oklch(0.36 0.062 214), oklch(0.46 0.078 213)); color: #fff; overflow: hidden; padding: 9px 0; }
 .sf-ticker-track { display: flex; gap: 40px; white-space: nowrap; animation: ticker-scroll 30s linear infinite; }
 .sf-ticker-track span { font-size: 12px; opacity: .9; }
 @keyframes ticker-scroll { from { transform: translateX(0); } to { transform: translateX(100%); } }

@@ -18,7 +18,7 @@ export default function StoreHeader() {
     return () => { window.removeEventListener('online', on); window.removeEventListener('offline', off) }
   }, [])
   const handleSearch = (e: React.FormEvent) => { e.preventDefault(); if (search.trim()) navigate(`/products?q=${encodeURIComponent(search.trim())}`) }
-  const storeName = settings['store_name'] || 'متجر الأغبري'
+  const storeName = settings['store_name'] || 'بوابة العامري الذكية'
   return (
     <header style={{ background: 'linear-gradient(100deg, oklch(0.36 0.062 214), oklch(0.46 0.078 213), oklch(0.62 0.095 214))', color: '#fff', position: 'sticky', top: 0, zIndex: 100, boxShadow: 'var(--shadow-md)' }}>
       <div className="main-content" style={{ display: 'flex', alignItems: 'center', gap: '16px', height: '64px' }}>

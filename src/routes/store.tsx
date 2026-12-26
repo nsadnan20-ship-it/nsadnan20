@@ -4,7 +4,7 @@ import { Storefront } from "@/components/Storefront";
 export const Route = createFileRoute("/store")({
   head: () => ({
     meta: [
-      { title: "المتجر | متجر الأغبري" },
+      { title: "المتجر | بوابة العامري" },
       { name: "description", content: "واجهة متجر الأغبري للتصفح والطلب من الكتالوج التجاري." },
     ],
   }),

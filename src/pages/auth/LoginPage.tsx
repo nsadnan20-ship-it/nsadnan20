@@ -26,7 +26,7 @@ export default function LoginPage() {
       <div className="card" style={{ width: '100%', maxWidth: '400px', padding: '32px' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
           <div style={{ width: '56px', height: '56px', borderRadius: '17px', background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: '#fff', fontSize: '24px', marginBottom: '12px' }}>أ</div>
-          <h1 style={{ fontSize: '20px' }}>بوابة الأغبري الذكية</h1>
+          <h1 style={{ fontSize: '20px' }}>بوابة العامري الذكية</h1>
           <p className="text-muted" style={{ fontSize: '14px' }}>تسجيل الدخول</p>
         </div>
         {error && <div className="badge badge-error mb-4" style={{ display: 'flex', gap: '6px', padding: '10px', alignItems: 'flex-start' }}><AlertCircle size={16} style={{ flexShrink: 0, marginTop: '2px' }} /><span>{error}</span></div>}
