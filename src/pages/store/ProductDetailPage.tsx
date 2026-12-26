@@ -56,10 +56,10 @@ export default function ProductDetailPage() {
             <span className="badge badge-neutral">{product.unit}</span>
           </div>
           {product.description && <p className="text-muted" style={{ marginBottom: '20px', lineHeight: '1.8' }}>{product.description}</p>}
-          {showPrice && !outOfStock && <div style={{ fontSize: '24px', fontWeight: 700, color: 'var(--color-primary)', marginBottom: '20px' }}>{formatPrice(price, currency)}</div>}
+          {showPrice && !outOfStock && <div style={{ fontSize: '24px', fontWeight: 800, color: 'var(--color-primary)', marginBottom: '20px' }}>{formatPrice(price, currency)}</div>}
           <div style={{ marginBottom: '20px' }}>
-            {outOfStock ? <span className="badge badge-error">نفد المخزون</span> :
-             getAvailableStock(product) <= product.min_stock_level ? <span className="badge badge-warning">متوفر — كمية محدودة</span> :
+            {outOfStock ? <span className="badge badge-error">غير متوفر</span> :
+             getAvailableStock(product) <= product.min_stock_level ? <span className="badge badge-warning">مشارف على النفاد</span> :
              <span className="badge badge-success"><Check size={14} /> متوفر</span>}
           </div>
           {!outOfStock && (
@@ -69,7 +69,7 @@ export default function ProductDetailPage() {
                 <input type="number" value={qty} onChange={(e) => setQty(Math.max(1, parseInt(e.target.value) || 1))} style={{ width: '60px', textAlign: 'center', border: 'none', outline: 'none', padding: '10px 0', fontSize: '16px' }} />
                 <button onClick={() => setQty((q) => q + 1)} style={{ padding: '10px 14px', background: 'var(--color-bg-alt)' }}><Plus size={16} /></button>
               </div>
-              <button onClick={handleAdd} className={`btn ${added ? 'btn-accent' : 'btn-primary'} btn-lg`}>{added ? 'تمت الإضافة ✓' : <><ShoppingCart size={18} /> إضافة للسلة</>}</button>
+              <button onClick={handleAdd} className={`btn ${added ? 'btn-accent' : 'btn-primary'} btn-lg`} style={!added ? { background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', color: '#fff' } : { background: 'linear-gradient(120deg, #f99c00, #fcbb00)', color: '#fff', border: 'none' }}>{added ? 'تمت الإضافة ✓' : <><ShoppingCart size={18} /> إضافة للطلب</>}</button>
             </div>
           )}
         </div>

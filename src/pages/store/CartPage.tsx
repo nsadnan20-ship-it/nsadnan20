@@ -79,7 +79,7 @@ export default function CartPage() {
           {showPrices && <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '16px', fontSize: '14px' }}><span className="text-muted">الإجمالي</span><span className="font-bold" style={{ fontSize: '18px', color: 'var(--color-primary)' }}>{formatPrice(total, currency)}</span></div>}
           <div className="mb-4"><label className="label">ملاحظات (اختياري)</label><textarea className="input" rows={3} value={notes} onChange={(e) => setNotes(e.target.value)} placeholder="أضف ملاحظاتك..." /></div>
           {error && <div className="badge badge-error mb-4" style={{ display: 'flex', gap: '6px', padding: '10px', alignItems: 'flex-start' }}><AlertCircle size={16} style={{ flexShrink: 0, marginTop: '2px' }} /><span>{error}</span></div>}
-          <button onClick={handleSubmitOrder} className="btn btn-primary btn-lg w-full" disabled={submitting || customer?.status !== 'approved'}>{submitting ? 'جارٍ الإرسال...' : <><Send size={18} /> إرسال الطلب</>}</button>
+          <button onClick={handleSubmitOrder} className="btn btn-lg w-full" style={{ background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', color: '#fff' }} disabled={submitting || customer?.status !== 'approved'}>{submitting ? 'جارٍ الإرسال...' : <><Send size={18} /> إرسال الطلب</>}</button>
           {customer?.status !== 'approved' && <p className="text-muted text-center mt-2" style={{ fontSize: '12px' }}>حسابك بانتظار موافقة الإدارة</p>}
         </div>
       </div>

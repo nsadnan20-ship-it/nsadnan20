@@ -32,13 +32,13 @@ export default function HomePage() {
 
   return (
     <div className="animate-fadeIn" style={{ padding: '24px 0' }}>
-      <div style={{ background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-light) 100%)', borderRadius: 'var(--radius-xl)', padding: '40px 32px', color: '#fff', marginBottom: '32px', position: 'relative', overflow: 'hidden' }}>
+      <div style={{ background: 'linear-gradient(135deg, oklch(0.36 0.062 214), oklch(0.46 0.078 213), oklch(0.62 0.095 214))', borderRadius: 'var(--radius-xl)', padding: '40px 32px', color: '#fff', marginBottom: '32px', position: 'relative', overflow: 'hidden' }}>
         <div style={{ maxWidth: '600px' }}>
           <h1 style={{ fontSize: '28px', marginBottom: '12px' }}>{welcome}</h1>
           <p style={{ fontSize: '16px', opacity: 0.9, marginBottom: '20px' }}>تسوّق من تشكيلة واسعة من المنتجات بأسعار تنافسية تناسب فئة عملائك، مع إمكانية الطلب المباشر ومتابعة الحالة.</p>
-          <Link to="/products" className="btn btn-accent btn-lg">تصفح المنتجات</Link>
+          <Link to="/products" className="btn btn-accent btn-lg" style={{ background: 'linear-gradient(120deg, #f99c00, #fcbb00)', color: '#fff' }}>تصفح المنتجات</Link>
         </div>
-        <div style={{ position: 'absolute', left: '-40px', bottom: '-40px', width: '200px', height: '200px', borderRadius: '50%', background: 'rgba(212,175,55,0.1)' }} />
+        <div style={{ position: 'absolute', left: '-40px', bottom: '-40px', width: '200px', height: '200px', borderRadius: '50%', background: 'rgba(249,156,0,0.15)' }} />
       </div>
       {categories.length > 0 && (
         <div className="mb-6">

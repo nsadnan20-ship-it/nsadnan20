@@ -22,11 +22,11 @@ export default function LoginPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)', padding: '20px' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, oklch(0.36 0.062 214), oklch(0.46 0.078 213), oklch(0.62 0.095 214))', padding: '20px' }}>
       <div className="card" style={{ width: '100%', maxWidth: '400px', padding: '32px' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--color-accent)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--color-primary-dark)', fontSize: '24px', marginBottom: '12px' }}>أ</div>
-          <h1 style={{ fontSize: '20px' }}>متجر الأغبري</h1>
+          <div style={{ width: '56px', height: '56px', borderRadius: '17px', background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: '#fff', fontSize: '24px', marginBottom: '12px' }}>أ</div>
+          <h1 style={{ fontSize: '20px' }}>بوابة الأغبري الذكية</h1>
           <p className="text-muted" style={{ fontSize: '14px' }}>تسجيل الدخول</p>
         </div>
         {error && <div className="badge badge-error mb-4" style={{ display: 'flex', gap: '6px', padding: '10px', alignItems: 'flex-start' }}><AlertCircle size={16} style={{ flexShrink: 0, marginTop: '2px' }} /><span>{error}</span></div>}
@@ -38,7 +38,7 @@ export default function LoginPage() {
               <button type="button" onClick={() => setShowPassword(!showPassword)} style={{ position: 'absolute', left: '10px', top: '50%', transform: 'translateY(-50%)', color: 'var(--color-text-muted)' }}>{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button>
             </div>
           </div>
-          <button type="submit" className="btn btn-primary btn-lg w-full" disabled={loading}>{loading ? 'جارٍ الدخول...' : <><LogIn size={18} /> دخول</>}</button>
+          <button type="submit" className="btn btn-lg w-full" style={{ background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', color: '#fff' }} disabled={loading}>{loading ? 'جارٍ الدخول...' : <><LogIn size={18} /> دخول</>}</button>
         </form>
         <p className="text-center mt-6" style={{ fontSize: '14px' }}>ليس لديك حساب؟ <Link to="/register" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>إنشاء حساب جديد</Link></p>
       </div>

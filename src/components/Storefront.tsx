@@ -353,7 +353,7 @@ export function Storefront({ onExit, initialView = 'shop', initialProductId, ini
       <main className="sf-main">
         {view === 'shop' && (
           <>
-            <section className="sf-hero" style={{ background: `linear-gradient(120deg, ${(settings?.theme_primary as string) ?? '#087f8d'}, ${(settings?.theme_accent as string) ?? '#0eaa97'})` }}>
+            <section className="sf-hero" style={{ background: `linear-gradient(135deg, oklch(0.36 0.062 214), oklch(0.46 0.078 213), oklch(0.62 0.095 214))` }}>
               <div><span className="sf-hero-kicker">عرض خاص</span><h1>{(settings?.hero_title as string) ?? 'الأغبري — موردك الموثوق'}</h1><p>{(settings?.hero_subtitle as string) ?? 'مواد غذائية بالجملة بأسعار تنافسية وتوصيل سريع'}</p></div>
               <div className="sf-hero-badge"><Package size={28} /><div><strong>{productsLoading && !products.length ? '…' : formatNumber(products.length)}</strong><span>{productsLoading && !products.length ? 'جار تحميل الكتالوج' : 'منتج في الكتالوج'}</span></div></div>
             </section>

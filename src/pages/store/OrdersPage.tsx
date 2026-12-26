@@ -37,7 +37,7 @@ export default function OrdersPage() {
         <div className="text-center mt-8" style={{ padding: '40px' }}>
           <Package size={48} color="var(--color-text-light)" style={{ margin: '0 auto 16px' }} />
           <p className="text-muted mb-4">لا توجد طلبات بعد</p>
-          <Link to="/products" className="btn btn-primary">ابدأ التسوق</Link>
+          <Link to="/products" className="btn btn-lg" style={{ background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', color: '#fff' }}>ابدأ التسوق</Link>
         </div>
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>

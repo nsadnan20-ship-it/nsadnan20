@@ -20,10 +20,10 @@ export default function StoreHeader() {
   const handleSearch = (e: React.FormEvent) => { e.preventDefault(); if (search.trim()) navigate(`/products?q=${encodeURIComponent(search.trim())}`) }
   const storeName = settings['store_name'] || 'متجر الأغبري'
   return (
-    <header style={{ background: 'var(--color-primary)', color: '#fff', position: 'sticky', top: 0, zIndex: 100, boxShadow: 'var(--shadow-md)' }}>
+    <header style={{ background: 'linear-gradient(100deg, oklch(0.36 0.062 214), oklch(0.46 0.078 213), oklch(0.62 0.095 214))', color: '#fff', position: 'sticky', top: 0, zIndex: 100, boxShadow: 'var(--shadow-md)' }}>
       <div className="main-content" style={{ display: 'flex', alignItems: 'center', gap: '16px', height: '64px' }}>
         <Link to="/" style={{ display: 'flex', alignItems: 'center', gap: '10px', flexShrink: 0 }}>
-          <div style={{ width: '40px', height: '40px', borderRadius: '50%', background: 'var(--color-accent)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--color-primary-dark)', fontSize: '18px' }}>أ</div>
+          <div style={{ width: '40px', height: '40px', borderRadius: '13px', background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: '#fff', fontSize: '18px' }}>أ</div>
           <span style={{ fontWeight: 700, fontSize: '18px' }}>{storeName}</span>
         </Link>
         <form onSubmit={handleSearch} style={{ flex: 1, maxWidth: '500px', position: 'relative' }}>
@@ -39,12 +39,12 @@ export default function StoreHeader() {
           <div title={isOnline ? 'متصل' : 'غير متصل'} style={{ opacity: 0.8 }}>{isOnline ? <Wifi size={18} /> : <WifiOff size={18} />}</div>
           <Link to="/cart" className="btn btn-ghost" style={{ color: '#fff', position: 'relative' }}>
             <ShoppingCart size={20} />
-            {items.length > 0 && <span style={{ position: 'absolute', top: '2px', left: '2px', background: 'var(--color-accent)', color: 'var(--color-primary-dark)', borderRadius: '999px', fontSize: '11px', fontWeight: 700, padding: '1px 6px', minWidth: '18px', textAlign: 'center' }}>{items.length}</span>}
+            {items.length > 0 && <span style={{ position: 'absolute', top: '2px', left: '2px', background: 'linear-gradient(120deg, #f99c00, #fcbb00)', color: '#fff', borderRadius: '999px', fontSize: '11px', fontWeight: 700, padding: '1px 6px', minWidth: '18px', textAlign: 'center' }}>{items.length}</span>}
           </Link>
           <button className="btn btn-ghost" style={{ color: '#fff' }}><Bell size={20} /></button>
           {session ? (<><Link to="/orders" className="btn btn-ghost" style={{ color: '#fff' }}><User size={18} /></Link>
             <button onClick={() => { signOut(); navigate('/') }} className="btn btn-ghost" style={{ color: '#fff' }}><LogOut size={18} /></button></>)
-            : <Link to="/login" className="btn btn-accent btn-sm"><LogIn size={16} /> دخول</Link>}
+            : <Link to="/login" className="btn btn-accent btn-sm" style={{ background: 'linear-gradient(120deg, #f99c00, #fcbb00)', color: '#fff', border: 'none' }}><LogIn size={16} /> دخول</Link>}
         </nav>
       </div>
     </header>

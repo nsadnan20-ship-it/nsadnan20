@@ -31,12 +31,12 @@ export default function RegisterPage() {
   }
 
   return (
-    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, var(--color-primary) 0%, var(--color-primary-dark) 100%)', padding: '20px' }}>
+    <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'linear-gradient(135deg, oklch(0.36 0.062 214), oklch(0.46 0.078 213), oklch(0.62 0.095 214))', padding: '20px' }}>
       <div className="card" style={{ width: '100%', maxWidth: '440px', padding: '32px' }}>
         <div style={{ textAlign: 'center', marginBottom: '24px' }}>
-          <div style={{ width: '56px', height: '56px', borderRadius: '50%', background: 'var(--color-accent)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: 'var(--color-primary-dark)', fontSize: '24px', marginBottom: '12px' }}>أ</div>
+          <div style={{ width: '56px', height: '56px', borderRadius: '17px', background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, color: '#fff', fontSize: '24px', marginBottom: '12px' }}>أ</div>
           <h1 style={{ fontSize: '20px' }}>إنشاء حساب جديد</h1>
-          <p className="text-muted" style={{ fontSize: '14px' }}>متجر الأغبري</p>
+          <p className="text-muted" style={{ fontSize: '14px' }}>بوابة الأغبري الذكية</p>
         </div>
         {error && <div className="badge badge-error mb-4" style={{ display: 'flex', gap: '6px', padding: '10px', alignItems: 'flex-start' }}><AlertCircle size={16} style={{ flexShrink: 0, marginTop: '2px' }} /><span>{error}</span></div>}
         <form onSubmit={handleRegister}>
@@ -56,7 +56,7 @@ export default function RegisterPage() {
               </div>
             )}
           </div>
-          <button type="submit" className="btn btn-primary btn-lg w-full" disabled={loading}>{loading ? 'جارٍ الإنشاء...' : <><UserPlus size={18} /> إنشاء الحساب</>}</button>
+          <button type="submit" className="btn btn-lg w-full" style={{ background: 'linear-gradient(140deg, #0e8fa3, #16b3c9)', color: '#fff' }} disabled={loading}>{loading ? 'جارٍ الإنشاء...' : <><UserPlus size={18} /> إنشاء الحساب</>}</button>
         </form>
         <p className="text-center mt-6" style={{ fontSize: '14px' }}>لديك حساب؟ <Link to="/login" style={{ color: 'var(--color-primary)', fontWeight: 600 }}>تسجيل الدخول</Link></p>
         <div className="card mt-4" style={{ padding: '12px', background: 'var(--color-info-bg)', border: 'none' }}><p style={{ fontSize: '12px', color: 'var(--color-info)' }}>بعد التسجيل سيكون حسابك بانتظار موافقة الإدارة قبل أن تتمكن من الطلب.</p></div>

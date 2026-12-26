@@ -2,33 +2,38 @@
 
 ## Product intent & audience
 
-- App is a web store ("بوابة العامري الذكية" style) cloned from alamri.app: customer shop, `/admin` panel, and `/auth` login route.
-- User communicates in Arabic ("ياباشا" friendly tone); Arabic-language UI assumed.
+- Web store ("بوابة العامري الذكية", some pages still titled "بوابة الأغبري الذكية") cloned from alamri.app: customer shop, `/admin` panel, `/auth` login route.
+- Arabic-language UI, RTL; user communicates in Arabic with friendly "ياباشا" tone.
 
 ## Brand personality & voice
 
-- Assistant replies in Arabic with a warm, respectful tone (user uses "ياباشا").
-- User values fidelity to the reference site — expects exact replication of alamri.app branding.
+- Assistant replies in Arabic, warm/respectful tone; user expects exact replication of alamri.app branding and fast "all at once" execution across pages.
 
 ## Visual design & UX direction
 
-- Identity extracted from alamri.app and applied project-wide:
-  - Font: **Tajawal** (replaced Cairo) across all pages.
-  - Primary color: teal **#0e8fa3** with full oklch scale (light/dark variants) in `styles.css`; legacy files (`aghbari.css` etc.) migrated from olive-green to teal.
-  - Light teal background; gradients: dark hero, light header, gold badge gradient (orange **#f99c00** for "مميز" badges).
-  - `theme-color` meta set to official teal for mobile browser chrome.
-- Product card pattern (matching alamri.app): gold "مميز" badge top-right for featured items; availability badge top-left (green available / orange low-stock-near-depletion / red unavailable); centered product name; inline numeric quantity input + "إضافة للطلب" button directly on card; slight image zoom on hover.
-- RTL/Arabic layout in effect.
+- Identity applied project-wide to ALL customer-facing pages (done in one pass):
+  - Font: **Tajawal**; primary teal **#0e8fa3** via oklch scale CSS variables in `styles.css`.
+  - Hero: dark teal 3-stop gradient + gold decorative glow + gold CTA button ("تصفح المنتجات").
+  - Header: teal gradient bar, teal rounded icon logo (replaced old gold circle), gold cart-count badge, gold "دخول" button.
+  - Auth pages (login/register): dark teal gradient background, teal rounded logo, teal gradient submit button.
+  - Product details: "مشارف على النفاد" badge wording, teal gradient "إضافة للطلب" button turning gold on confirm.
+  - Cart ("طلباتي"/checkout): teal gradient send-order and "ابدأ التسوق" buttons.
+  - Financial center (المركز المالي) and customer-service pages inherit identity via shared CSS variables.
+  - Gold accent **#f99c00** for "مميز" badges.
+- Product card pattern: gold "مميز" badge top-right; availability badge top-left (green/orange/red); centered name; inline qty input + add-to-order button; image zoom on hover.
+- Replaced ~60 legacy hardcoded colors (old olive-green/gold) across style files with official teal.
 
 ## Decisions, constraints & rationale
 
 - Framework: Vite + React.
-- Design tokens defined as CSS variables in `styles.css`; legacy CSS files (`aghbari.css`, general styles) kept in sync with new identity rather than removed.
-- Availability badge logic simplified to direct style objects instead of split string classes.
-- App title updated to match بوابة العامري branding.
-- Build verified successfully after identity changes.
+- Storefront actual entry is `Storefront.tsx` (largest file); other pages link via shared CSS variables so token updates propagate automatically.
+- Availability badge logic uses direct style objects instead of string classes.
+- Legacy CSS files kept in sync with new identity rather than removed.
+- App title updated to بوابة العامري branding (auth page still says "بوابة الأغبري" — possibly intentional or leftover).
+- Build verified successfully after full customer-side update.
 
 ## Open questions & assumptions
 
-- Assumed full clone of alamri.app behavior (shop/admin/auth) is desired; only branding applied so far — deeper per-page detail work (header, cart, login) awaiting user's pick.
-- Target devices/platforms beyond mobile browser theming not specified.
+- Deeper per-page replication of alamri.app layout (orders page, cart, header) offered but awaiting user's pick of a specific page.
+- Whether "بوابة الأغبري الذكية" naming on auth page is a typo to fix or intended.
+- Admin panel pages not yet restyled; target devices beyond mobile browser theming unspecified (`theme-color` meta set to official teal).
